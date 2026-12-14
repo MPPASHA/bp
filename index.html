@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>BattlePass</title>
+<style>
+body{margin:0;background:#041208;color:#dcead6;font:13px Tahoma,Arial,sans-serif}
+table.w{width:100%;border-collapse:collapse}
+td.sb{width:170px;vertical-align:top;padding:10px;border-right:1px solid #1f6b3a}
+td.ct{vertical-align:top;padding:10px}
+.lg{color:#e8b84a;font-weight:bold;font-size:15px;letter-spacing:2px;padding:4px 2px 12px}
+.sb a{display:block;padding:10px 12px;margin-bottom:4px;color:#c9a96a;font-size:11px;font-weight:bold;background:#061b0e;border:1px solid #14502c;text-decoration:none;cursor:pointer}
+.sb a.o{background:#e8b84a;color:#04140a;border:1px solid #e8b84a;border-left:4px solid #1fb14f}
+h2{margin:4px 0 2px;font-size:20px;color:#fff}h3{margin:14px 0 6px;font-size:12px;color:#e8b84a;letter-spacing:1px}
+small,i{color:#8fac98;font-style:normal}b{color:#fff}
+.bx{border-left:3px solid #1fb14f;background:#0b2e18;padding:12px 14px;margin-bottom:10px}
+.c{float:left;width:28%;margin:0 1.5% 8px 0;background:#0a2a14;border:1px solid #14502c;border-left:3px solid #1fb14f;padding:8px 10px}
+.c b{display:block;font-size:18px}.cl{clear:both;height:1px;overflow:hidden}
+.k{font-size:34px;font-weight:bold;color:#e8b84a}
+.r{background:#103a20;height:7px;margin:4px 0 10px;overflow:hidden}.r div{background:#e8b84a;height:7px}
+table.t{width:100%;border-collapse:collapse}.t th{color:#8fac98;font-size:10px;text-align:left;padding:5px}
+.t td{padding:7px 5px;border-top:1px solid #103a20}.t td.rt,.t th.rt{text-align:right}
+.t tr.a td{color:#e8b84a}.t tr.s td{color:#fff}.t tr.b td{color:#d0a24a}.t tr.m td{background:#103a20;color:#e8b84a}
+.on{color:#55dd88}.ok{color:#55dd88}
+.lv{float:left;width:14%;margin:0 1% 6px 0;background:#082214;border:1px solid #14502c;padding:6px 2px;text-align:center}
+.lv.d{border-color:#e8b84a;background:#33210a}.lv.n{border-color:#fff}.lv b{display:block;color:#e8b84a;font-size:13px}
+.ft{padding:10px;color:#7a9a85;font-size:11px;text-align:center}
+</style></head><body>
+<table class="w"><tr><td class="sb" id="tb"></td><td class="ct" id="v">Yükleniyor...</td></tr></table>
+<div class="ft">Satın alma ve skin takma: oyunda sohbete <b>/market</b> veya <b>/skin</b> yaz.</div>
+<noscript><div class="ft">Bu sayfa için JavaScript gerekiyor.</div></noscript>
+<script>
+window.onerror=function(m){var e=document.getElementById('v');if(e)e.innerHTML='Hata: '+m;return true};
+var Q={},H=location.hash.replace(/^#/,'').split('&'),i,p,k;
+for(i=0;i<H.length;i++){p=H[i].indexOf('=');if(p>0){k=H[i].substring(0,p);try{Q[k]=decodeURIComponent(H[i].substring(p+1).replace(/\+/g,' '))}catch(e){Q[k]=H[i].substring(p+1)}}}
+function S(x){return Q[x]||''}
+function N(x){return parseInt(Q[x],10)||0}
+function A(s){var a=s?s.split(','):[],r=[],j;for(j=0;j<a.length;j++)r.push(parseInt(a[j],10)||0);return r}
+function R(s){var a=s?s.split(';'):[],r=[],j;for(j=0;j<a.length;j++)r.push(a[j].split('~'));return r}
+function E(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function F(m){return Math.floor(m/60)+' sa '+(m%60)+' dk'}
+function LC(l){return l>=50?50:(l%5?3:10)}
+function C(a,b){return '<div class="c"><i>'+a+'</i><b>'+b+'</b></div>'}
+function bar(p){return '<div class="r"><div style="width:'+p+'%"></div></div>'}
+var T=['ANA SAYFA','PROFİL','GÖREVLER','BATTLE PASS','TOP 15','ENVANTER'];
+var M=[['25 rakip öldür',25],['10 kafadan vuruş yap',10],['8 tur kazan',8],['60 dakika aktif oyna',60],['2 bıçak öldürmesi yap',2],['3 bomba kur',3]];
+var L=(S('g')=='1'),xl=N('xl')||300,xp=N('x'),lv=Math.min(50,Math.floor(xp/xl)),into=lv>=50?xl:xp-lv*xl,pct=Math.round(into*100/xl);
+var st=A(S('st')),mp=A(S('m')),md=N('md'),rows=R(S('top')),inv=R(S('inv')),dn=0,j;
+for(j=0;j<M.length;j++){if((md>>j)&1)dn++}
+function missions(mini){
+ var o=mini?'':'<div class="bx"><h2>Günlük Görevler '+dn+'/6</h2><small>Yenilenme: '+F(N('mt'))+' • Her görev +'+N('mc')+' coin +'+N('mx')+' XP</small></div>',d,q,j;
+ for(j=0;j<M.length;j++){d=(md>>j)&1;q=d?M[j][1]:(mp[j]||0);
+  o+='<div style="margin-bottom:6px"><b>'+M[j][0]+'</b> <i>'+(d?'<span class="ok">✓ tamam</span>':q+'/'+M[j][1])+'</i>'+bar(Math.min(100,Math.round(q*100/M[j][1])))+'</div>'}
+ return o}
+var V=[
+function(){return '<div class="bx"><h2>Hoş geldin, '+E(S('n'))+'</h2><small>Seviye '+lv+' • Sıralama: '+E(S('r')||'-')+' • Hesap: '+E(S('u'))+'</small><div><span class="k">'+N('c')+'</span> <i>COIN</i></div>'+bar(pct)+'<small>'+(lv>=50?'Maksimum seviye!':'Seviye '+lv+' → '+(lv+1)+': '+into+' / '+xl+' XP')+'</small></div>'+C('Görev',dn+' / 6')+C('Sezon',lv+' / 50')+C('Oynama',F(N('tm')))+C('Skin',N('sk')+' adet')+'<div class="cl"></div><h3>GÜNÜN GÖREVLERİ</h3>'+missions(1)},
+function(){return '<div class="bx"><h2>'+E(S('n'))+'</h2><small>Hesap: '+E(S('u'))+' • UID #'+N('i')+' • İlk giriş: '+E(S('j'))+'</small></div>'+C('Öldürme',st[0])+C('Ölüm',st[1])+C('K/D',(st[0]/Math.max(1,st[1])).toFixed(2))+C('Headshot',st[2])+C('Bıçak',st[3])+C('Tur kazanma',st[4])+C('Bomba kurma',st[5])+C('Bomba çözme',st[6])+C('Coin',N('c'))+C('Kazanılan coin',N('e'))+'<div class="cl"></div><h3>HESAP</h3><small>Toplam oynama: <b>'+F(N('tm'))+'</b> • Bu oturum: '+F(N('ss'))+'</small>'},
+function(){return missions(0)},
+function(){var o='',l;for(l=1;l<=50;l++)o+='<div class="lv'+(l<=lv?' d':'')+(l==lv+1?' n':'')+'"><i>SV '+l+'</i><b>+'+LC(l)+'</b><small>coin</small></div>';
+ return '<div class="bx"><h2>Sezon: Seviye '+lv+' / 50</h2><small>Toplam XP: '+xp+' • '+(lv>=50?'Maksimum seviye!':'sonraki seviye için '+(xl-into)+' XP')+'</small>'+bar(pct)+'<small>XP: Kill +10 • Headshot +5 • C4 +20 • Tur +15 • Görev +'+N('mx')+'</small></div><h3>SEVİYE ÖDÜLLERİ</h3>'+o+'<div class="cl"></div>'},
+function(){var o='',r,c,j,m=['a','s','b'];for(j=0;j<rows.length;j++){r=rows[j];c=r[3]=='1'?'m':(m[j]||'');
+  o+='<tr class="'+c+'"><td>'+(j+1)+'</td><td>'+E(r[0])+(r[2]=='1'?' <span class="on">●</span>':'')+'</td><td class="rt">'+r[1]+' dk</td></tr>'}
+ return '<div class="bx"><h2>★ TOP 15</h2><small>En çok oynayanlar • canlı • <span class="on">●</span> şu an oyunda</small></div><table class="t"><tr><th>#</th><th>OYUNCU</th><th class="rt">SÜRE (dakika)</th></tr>'+(o||'<tr><td colspan="3">Henüz veri yok.</td></tr>')+'</table>'},
+function(){var o='',r,j;for(j=0;j<inv.length;j++){r=inv[j];o+='<tr class="'+(r[2]=='1'?'a':'')+'"><td>'+E(r[0])+'</td><td>'+E(r[1])+'</td><td class="rt">'+(r[2]=='1'?'TAKILI':'-')+'</td></tr>'}
+ return '<div class="bx"><h2>Envanter '+inv.length+' / '+(N('sk')||inv.length)+'</h2></div>'+(inv.length?'<table class="t"><tr><th>SKİN</th><th>SİLAH</th><th class="rt">DURUM</th></tr>'+o+'</table>':'<small>Henüz skinin yok. Almak için oyunda /skin yaz.</small>')}];
+function show(t){var o='<div class="lg">BATTLEPASS</div>',j;
+ for(j=0;j<T.length;j++)o+='<a class="'+(j==t?'o':'')+'" onclick="show('+j+');return false" href="#">'+T[j]+'</a>';
+ document.getElementById('tb').innerHTML=o;
+ document.getElementById('v').innerHTML=(L||t==4)?V[t]():'<div class="bx"><h2>Hesabına giriş yapmadın</h2><small>Coin, görev ve seviye için oyunda /bp yaz, Giriş Yap veya Kayıt Ol seç.</small></div>'}
+show(Math.min(5,Math.max(0,N('t'))));
+</script></body></html>
