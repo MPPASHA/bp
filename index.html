@@ -18,7 +18,7 @@ small,i{color:#8fac98;font-style:normal}b{color:#fff}
 table.t{width:100%;border-collapse:collapse}.t th{color:#8fac98;font-size:10px;text-align:left;padding:5px}
 .t td{padding:7px 5px;border-top:1px solid #103a20}.t td.rt,.t th.rt{text-align:right}
 .t tr.a td{color:#e8b84a}.t tr.s td{color:#fff}.t tr.b td{color:#d0a24a}.t tr.m td{background:#103a20;color:#e8b84a}
-.bt{display:inline-block;padding:3px 7px;margin-left:3px;background:#103a20;border:1px solid #1f6b3a;color:#cfe;font-size:10px}.bt.g{background:#e8b84a;border-color:#e8b84a;color:#04140a}.on{color:#55dd88}.ok{color:#55dd88}
+.on{color:#55dd88}.ok{color:#55dd88}
 .lv{float:left;width:14%;margin:0 1% 6px 0;background:#082214;border:1px solid #14502c;padding:6px 2px;text-align:center}
 .lv.d{border-color:#e8b84a;background:#33210a}.lv.n{border-color:#fff}.lv b{display:block;color:#e8b84a;font-size:13px}
 .ft{padding:10px;color:#7a9a85;font-size:11px;text-align:center}
@@ -39,20 +39,18 @@ function F(m){return Math.floor(m/60)+' sa '+(m%60)+' dk'}
 function LC(l){return l>=50?50:(l%5?3:10)}
 function C(a,b){return '<div class="c"><i>'+a+'</i><b>'+b+'</b></div>'}
 function bar(p){return '<div class="r"><div style="width:'+p+'%"></div></div>'}
-var T=['ANA SAYFA','PROFİL','GÖREVLER','BATTLE PASS','TOP 15','SKİNLER','ENVANTER'];
-var P=[['10 rakip öldür',10],['15 rakip öldür',15],['25 rakip öldür',25],['40 rakip öldür',40],['60 rakip öldür',60],['3 kafadan vuruş yap',3],['5 kafadan vuruş yap',5],['10 kafadan vuruş yap',10],['15 kafadan vuruş yap',15],['25 kafadan vuruş yap',25],['1 bıçak öldürmesi yap',1],['2 bıçak öldürmesi yap',2],['3 bıçak öldürmesi yap',3],['5 bıçak öldürmesi yap',5],['1 bomba kur',1],['2 bomba kur',2],['3 bomba kur',3],['5 bomba kur',5],['1 bomba çöz',1],['2 bomba çöz',2],['3 bomba çöz',3],['3 tur kazan',3],['5 tur kazan',5],['8 tur kazan',8],['12 tur kazan',12],['15 tur kazan',15],['15 dakika aktif oyna',15],['30 dakika aktif oyna',30],['45 dakika aktif oyna',45],['60 dakika aktif oyna',60],['90 dakika aktif oyna',90],['AK-47 ile 10 rakip öldür',10],['AK-47 ile 20 rakip öldür',20],['M4A1 ile 10 rakip öldür',10],['M4A1 ile 20 rakip öldür',20],['AWP ile 5 rakip öldür',5],['AWP ile 10 rakip öldür',10],['Deagle ile 5 rakip öldür',5],['Deagle ile 10 rakip öldür',10],['Tabancayla 10 rakip öldür',10]];
-var ms=A(S('ms')),M=[];for(var q=0;q<5;q++){M.push(P[ms[q]]||['Görev',1])}
-var n,L=(S('g')=='1'),xl=N('xl')||300,xp=N('x'),lv=Math.min(50,Math.floor(xp/xl)),into=lv>=50?xl:xp-lv*xl,pct=Math.round(into*100/xl);
-var st=A(S('st')),mp=A(S('m')),md=N('md'),rows=R(S('top')),sl=R(S('sl')),inv=[],dn=0,j;
-for(j=0;j<sl.length;j++){if(sl[j][2]=='1'||sl[j][2]=='2')inv.push([sl[j][0],'-',sl[j][2]=='2'?'1':'0'])}
+var T=['ANA SAYFA','PROFİL','GÖREVLER','BATTLE PASS','TOP 15','ENVANTER'];
+var M=[['25 rakip öldür',25],['10 kafadan vuruş yap',10],['8 tur kazan',8],['60 dakika aktif oyna',60],['2 bıçak öldürmesi yap',2],['3 bomba kur',3]];
+var L=(S('g')=='1'),xl=N('xl')||300,xp=N('x'),lv=Math.min(50,Math.floor(xp/xl)),into=lv>=50?xl:xp-lv*xl,pct=Math.round(into*100/xl);
+var st=A(S('st')),mp=A(S('m')),md=N('md'),rows=R(S('top')),inv=R(S('inv')),dn=0,j;
 for(j=0;j<M.length;j++){if((md>>j)&1)dn++}
 function missions(mini){
- var o=mini?'':'<div class="bx"><h2>Günlük Görevler '+dn+'/5</h2><small>Yenilenme: '+F(N('mt'))+' • Her görev +'+N('mc')+' coin +'+N('mx')+' XP</small></div>',d,q,j;
+ var o=mini?'':'<div class="bx"><h2>Günlük Görevler '+dn+'/6</h2><small>Yenilenme: '+F(N('mt'))+' • Her görev +'+N('mc')+' coin +'+N('mx')+' XP</small></div>',d,q,j;
  for(j=0;j<M.length;j++){d=(md>>j)&1;q=d?M[j][1]:(mp[j]||0);
   o+='<div style="margin-bottom:6px"><b>'+M[j][0]+'</b> <i>'+(d?'<span class="ok">✓ tamam</span>':q+'/'+M[j][1])+'</i>'+bar(Math.min(100,Math.round(q*100/M[j][1])))+'</div>'}
  return o}
 var V=[
-function(){return '<div class="bx"><h2>Hoş geldin, '+E(S('n'))+'</h2><small>Seviye '+lv+' • Sıralama: '+E(S('r')||'-')+' • Hesap: '+E(S('u'))+'</small><div><span class="k">'+N('c')+'</span> <i>COIN</i></div>'+bar(pct)+'<small>'+(lv>=50?'Maksimum seviye!':'Seviye '+lv+' → '+(lv+1)+': '+into+' / '+xl+' XP')+'</small></div>'+C('Görev',dn+' / 5')+C('Sezon',lv+' / 50')+C('Oynama',F(N('tm')))+C('Skin',N('sk')+' adet')+'<div class="cl"></div><h3>GÜNÜN GÖREVLERİ</h3>'+missions(1)},
+function(){return '<div class="bx"><h2>Hoş geldin, '+E(S('n'))+'</h2><small>Seviye '+lv+' • Sıralama: '+E(S('r')||'-')+' • Hesap: '+E(S('u'))+'</small><div><span class="k">'+N('c')+'</span> <i>COIN</i></div>'+bar(pct)+'<small>'+(lv>=50?'Maksimum seviye!':'Seviye '+lv+' → '+(lv+1)+': '+into+' / '+xl+' XP')+'</small></div>'+C('Görev',dn+' / 6')+C('Sezon',lv+' / 50')+C('Oynama',F(N('tm')))+C('Skin',N('sk')+' adet')+'<div class="cl"></div><h3>GÜNÜN GÖREVLERİ</h3>'+missions(1)},
 function(){return '<div class="bx"><h2>'+E(S('n'))+'</h2><small>Hesap: '+E(S('u'))+' • UID #'+N('i')+' • İlk giriş: '+E(S('j'))+'</small></div>'+C('Öldürme',st[0])+C('Ölüm',st[1])+C('K/D',(st[0]/Math.max(1,st[1])).toFixed(2))+C('Headshot',st[2])+C('Bıçak',st[3])+C('Tur kazanma',st[4])+C('Bomba kurma',st[5])+C('Bomba çözme',st[6])+C('Coin',N('c'))+C('Kazanılan coin',N('e'))+'<div class="cl"></div><h3>HESAP</h3><small>Toplam oynama: <b>'+F(N('tm'))+'</b> • Bu oturum: '+F(N('ss'))+'</small>'},
 function(){return missions(0)},
 function(){var o='',l;for(l=1;l<=50;l++)o+='<div class="lv'+(l<=lv?' d':'')+(l==lv+1?' n':'')+'"><i>SV '+l+'</i><b>+'+LC(l)+'</b><small>coin</small></div>';
@@ -60,19 +58,11 @@ function(){var o='',l;for(l=1;l<=50;l++)o+='<div class="lv'+(l<=lv?' d':'')+(l==
 function(){var o='',r,c,j,m=['a','s','b'];for(j=0;j<rows.length;j++){r=rows[j];c=r[3]=='1'?'m':(m[j]||'');
   o+='<tr class="'+c+'"><td>'+(j+1)+'</td><td>'+E(r[0])+(r[2]=='1'?' <span class="on">●</span>':'')+'</td><td class="rt">'+r[1]+' dk</td></tr>'}
  return '<div class="bx"><h2>★ TOP 15</h2><small>En çok oynayanlar • canlı • <span class="on">●</span> şu an oyunda</small></div><table class="t"><tr><th>#</th><th>OYUNCU</th><th class="rt">SÜRE (dakika)</th></tr>'+(o||'<tr><td colspan="3">Henüz veri yok.</td></tr>')+'</table>'},
-function(){var o='',r,j,st,cmd,pr;
- for(j=0;j<sl.length;j++){r=sl[j];st=r[2];n=j+1;
-  if(st=='2'){pr='<span class="ok">TAKILI</span>';cmd='çıkar: <b>/tak'+n+'</b>'}
-  else if(st=='1'){pr='<span class="ok">SENDE</span>';cmd='tak: <b>/tak'+n+'</b>'}
-  else if(st=='3'){pr='<i>yetki gerekli</i>';cmd='-'}
-  else{pr=r[1]+' coin';cmd='<span class="bt">ÖNİZLE /on'+n+'</span> <span class="bt g">SATIN AL /al'+n+'</span>'}
-  o+='<tr class="'+(st=='2'?'a':'')+'"><td>'+n+'</td><td>'+E(r[0])+'</td><td>'+pr+'</td><td class="rt">'+cmd+'</td></tr>'}
- return '<div class="bx"><h2>Skin Market</h2><small>Coinin: <b>'+N('c')+'</b> • Önizleme 30 saniye sürer; sol veya sağ tıkla bu sayfaya dönersin. Komutu oyunda sohbete yaz (sayfadan tıklanmaz).</small></div>'+(sl.length?'<table class="t"><tr><th>#</th><th>SKİN</th><th>FİYAT / DURUM</th><th class="rt">KOMUT</th></tr>'+o+'</table>':'<small>Sunucuda tanımlı skin yok.</small>')},
 function(){var o='',r,j;for(j=0;j<inv.length;j++){r=inv[j];o+='<tr class="'+(r[2]=='1'?'a':'')+'"><td>'+E(r[0])+'</td><td>'+E(r[1])+'</td><td class="rt">'+(r[2]=='1'?'TAKILI':'-')+'</td></tr>'}
  return '<div class="bx"><h2>Envanter '+inv.length+' / '+(N('sk')||inv.length)+'</h2></div>'+(inv.length?'<table class="t"><tr><th>SKİN</th><th>SİLAH</th><th class="rt">DURUM</th></tr>'+o+'</table>':'<small>Henüz skinin yok. Almak için oyunda /skin yaz.</small>')}];
 function show(t){var o='<div class="lg">BATTLEPASS</div>',j;
  for(j=0;j<T.length;j++)o+='<a class="'+(j==t?'o':'')+'" onclick="show('+j+');return false" href="#">'+T[j]+'</a>';
  document.getElementById('tb').innerHTML=o;
  document.getElementById('v').innerHTML=(L||t==4)?V[t]():'<div class="bx"><h2>Hesabına giriş yapmadın</h2><small>Coin, görev ve seviye için oyunda /bp yaz, Giriş Yap veya Kayıt Ol seç.</small></div>'}
-show(Math.min(6,Math.max(0,N('t'))));
+show(Math.min(5,Math.max(0,N('t'))));
 </script></body></html>
